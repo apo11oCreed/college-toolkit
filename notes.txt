@@ -1,0 +1,12 @@
+6/22/26
+Github
+Claude Sonnet 4.6
+Initial /plan request
+
+/plan I'd like to plan to create a college search web application. This web application should be simple to maintain for a new engineer. It should be able to build data visualizations based on college/university characterstics so as to allow for comparison shopping. It should also be able to pull calendar of events from each college to be able to see open houses and application deadlines. It should also be able to list key faculty and their contact information such as admission department. For each college, it should list social media links (linkedin, instagram, facebook, x, discord, bluesky, mastadon). This is a start and should be scalable. The student is more apt to pursue a college specializing in mathmatics for engineering so this would be a good project for demoing so also recommend whether this should be python based or anything else. Go.
+
+Prompt response
+
+The workspace is empty — this is a greenfield project. Let me ask a few targeted questions before writing the full plan.
+
+Asking 4 questions (scope, data_source, calendar_events, target_colleges)
