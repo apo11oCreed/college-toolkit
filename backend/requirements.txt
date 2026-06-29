@@ -1,0 +1,16 @@
+# Web framework
+fastapi==0.138.1
+uvicorn[standard]==0.32.1
+
+# Database
+sqlalchemy==2.0.36
+
+# Data validation / settings
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# HTTP client (College Scorecard API calls)
+httpx==0.28.0
+
+# Environment variables
+python-dotenv==1.0.1
