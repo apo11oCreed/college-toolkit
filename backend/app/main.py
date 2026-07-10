@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, engine
+import app.models  # noqa: F401 — registers all ORM models with Base
 
 # Create all tables on startup (no-op if they already exist)
 Base.metadata.create_all(bind=engine)
