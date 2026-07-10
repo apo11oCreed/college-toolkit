@@ -1,13 +1,28 @@
-from typing import List
+from typing import Any, Dict, List
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models.college import College
 from app.schemas.college import CollegeCreate, CollegeRead, CollegeUpdate
+from app.services import scorecard
 
 router = APIRouter(prefix="/colleges", tags=["colleges"])
+
+
+@router.get("/search", response_model=List[Dict[str, Any]], tags=["colleges"])
+def search_scorecard(
+    q: str = Query(..., min_length=2, description="College name to search"),
+    limit: int = Query(10, ge=1, le=25),
+):
+    """Search the College Scorecard API by name. Results are not persisted."""
+    try:
+        return scorecard.search_colleges(name=q, per_page=limit)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc))
+    except Exception:
+        raise HTTPException(status_code=502, detail="College Scorecard API unavailable")
 
 
 @router.get("/", response_model=List[CollegeRead])
