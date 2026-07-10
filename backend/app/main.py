@@ -4,6 +4,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, engine
+import app.models  # noqa: F401 — registers all ORM models with Base
+from app.routers import colleges, events, faculty, socials
 
 # Create all tables on startup (no-op if they already exist)
 Base.metadata.create_all(bind=engine)
@@ -29,6 +31,12 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+app.include_router(colleges.router)
+app.include_router(events.router)
+app.include_router(faculty.router)
+app.include_router(socials.router)
 
 
 @app.get("/health", tags=["meta"])
